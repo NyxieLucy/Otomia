@@ -21,6 +21,18 @@ pub fn create_user(name: String, age: u32, title: String) -> crate::character::u
     } else {
         title
     };
+
+
+
+
     
     crate::character::user::User::new(name, age as i32, title)
+}
+pub fn display_user(user: &crate::character::user::User) {
+    println!("Name: {}", user.name);
+    println!("Age: {}", user.age);
+    println!("Title: {}", user.title);
+}
+pub fn choose_weapon (name: String, damage:u32, durability: u32){
+
 }

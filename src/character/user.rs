@@ -20,8 +20,16 @@ pub struct Mana {
     max: u32,
 }
 
+pub struct Weapon {
+    weapon_type: Weapon_enum,
+    name: String,
+    damage: u32,
+    durability: u32,
+}
+
+
 #[derive(Debug, Deserialize, Serialize)]
-pub enum Weapon {
+pub enum Weapon_enum {
     Fist,
     Sword,
     Bow,
@@ -31,10 +39,10 @@ pub enum Weapon {
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct User {
-    name: String,
-    age: i32,
-    title: String,
-    weapon: Weapon,
+    pub name: String,
+    pub age: i32,
+    pub title: String,
+    weapon: Weapon_enum,
     stats: Vec<Stats>,
     health: Health,
     mana: Mana,
@@ -47,7 +55,7 @@ impl User {
             name,
             age,
             title,
-            weapon: Weapon::Sword,
+            weapon: Weapon_enum::Fist,
             stats: vec![Stats::Strength, Stats::Agility],
             health: Health { current: 100, max: 100 },
             mana: Mana { current: 50, max: 50 },
